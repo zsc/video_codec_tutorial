@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>视频编解码算法教程</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">视频编解码算法教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章：数字视频与压缩基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二章：视频信号的表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第三章：帧内预测 (Intra-frame Prediction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章：帧间预测 (Inter-frame Prediction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章：变换编码 (Transform Coding)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第六章：量化 (Quantization)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第七章：熵编码 (Entropy Coding)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章：环路滤波 (In-loop Filtering)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章：码率控制 (Rate Control)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章：现代视频编码标准</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章：多视图与沉浸式视频编码</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章：前沿与未来</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章：视频编码系统设计与实现</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十四章：质量评估与测试方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十五章：新兴技术与视频编码的未来发展</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">视频编解码算法教程</h1>
+<h2 id="_2">简介</h2>
+<p>本教程旨在为经验丰富的程序员和AI科学家提供一份关于现代视频编解码算法的深入中文指南。我们将从数字视频的基础知识开始，逐步深入到混合编码框架的核心组件，最终探讨最新的编码标准和前沿技术。</p>
+<p>每个章节都经过精心设计，以文字论述为主，辅以必要的公式、图示和实用经验（rules-of-thumb），帮助您建立直观且扎实的理解。</p>
+<h2 id="_3">目录</h2>
+<ul>
+<li>
+<p><a href="./chapter1.html"><strong>第一章：数字视频与压缩基础</strong></a></p>
+<ul>
+<li>引言：为什么需要视频压缩？</li>
+<li>数字视频的关键概念：分辨率、帧率、色深</li>
+<li>冗余的类型：空间冗余、时间冗余、感知冗余</li>
+<li>通用编解码框架概览</li>
+<li>高级话题：感知视频编码 (Perceptual Video Coding)</li>
+<li>AI 算法改进：基于深度学习的视频质量评估</li>
+<li>历史事件/人物：MPEG (Moving Picture Experts Group) 的成立</li>
+<li>当代事件/人物：Alliance for Open Media (AOMedia) 的崛起</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter2.html"><strong>第二章：视频信号的表示</strong></a></p>
+<ul>
+<li>色彩空间：RGB 与 YCbCr/YUV</li>
+<li>色度采样：4:4:4, 4:2:2, 4:2:0 的原理与应用</li>
+<li>位深 (Bit Depth) 与动态范围</li>
+<li>高级话题：高动态范围 (HDR) 与宽色域 (WCG)</li>
+<li>AI 算法改进：超分辨率 (Super-resolution) 与色彩增强</li>
+<li>历史事件/人物：Charles Poynton 与色彩科学</li>
+<li>当代事件/人物：Dolby Vision 与 HDR10+ 的竞争</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter3.html"><strong>第三章：帧内预测 (Intra-frame Prediction)</strong></a></p>
+<ul>
+<li>基本原理：利用空间冗余</li>
+<li>方向性预测模式</li>
+<li>DC 预测与平面预测 (Planar Prediction)</li>
+<li>高级话题：基于神经网络的帧内预测</li>
+<li>AI 算法改进：生成式对抗网络 (GAN) 用于纹理生成</li>
+<li>历史事件/人物：H.264/AVC 中复杂的帧内预测模式</li>
+<li>当代事件/人物：VVC (H.266) 中新增的矩阵内预测 (MIP)</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter4.html"><strong>第四章：帧间预测 (Inter-frame Prediction)</strong></a></p>
+<ul>
+<li>基本原理：利用时间冗余</li>
+<li>运动估计 (Motion Estimation)</li>
+<li>运动补偿 (Motion Compensation)</li>
+<li>参考帧、P帧、B帧与GOP结构</li>
+<li>高级话题：光流法 (Optical Flow) 与更复杂的运动模型</li>
+<li>AI 算法改进：基于深度学习的运动估计与运动矢量预测</li>
+<li>历史事件/人物：Arun Netravali 与运动补偿的发明</li>
+<li>当代事件/人物：NVIDIA 的光流分析硬件加速</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter5.html"><strong>第五章：变换编码 (Transform Coding)</strong></a></p>
+<ul>
+<li>目标：能量集中与去相关</li>
+<li>离散余弦变换 (DCT)</li>
+<li>整数变换及其在现代编码中的应用</li>
+<li>高级话题：自适应多变换核心 (AMT)</li>
+<li>AI 算法改进：学习型变换 (Learned Transform) 代替 DCT</li>
+<li>历史事件/人物：Nasir Ahmed, T. Natarajan 和 K. R. Rao 发明 DCT</li>
+<li>当代事件/人物：AV1 中的非对称变换 (Asymmetric Transforms)</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter6.html"><strong>第六章：量化 (Quantization)</strong></a></p>
+<ul>
+<li>信息损失的来源</li>
+<li>标量量化 (Scalar Quantization)</li>
+<li>量化参数 (QP) 的作用与影响</li>
+<li>高级话题：视觉心理学与量化矩阵</li>
+<li>AI 算法改进：基于内容的自适应量化 (Content-Adaptive Quantization)</li>
+<li>历史事件/人物：Lloyd-Max 算法</li>
+<li>当代事件/人物：感知量化 (Perceptual Quantization, PQ) 在 HDR 中的应用</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter7.html"><strong>第七章：熵编码 (Entropy Coding)</strong></a></p>
+<ul>
+<li>无损压缩的最后一步</li>
+<li>上下文自适应的变长编码 (CAVLC)</li>
+<li>上下文自适应的二进制算术编码 (CABAC)</li>
+<li>高级话题：非对称数系 (Asymmetric Numeral Systems, ANS)</li>
+<li>AI 算法改进：基于神经网络的概率模型预测</li>
+<li>历史事件/人物：Claude Shannon 与信息论</li>
+<li>当代事件/人物：Google 的 rANS 和 Facebook 的 Zstandard</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter8.html"><strong>第八章：环路滤波 (In-loop Filtering)</strong></a></p>
+<ul>
+<li>块效应 (Blocking Artifacts) 的产生</li>
+<li>去块效应滤波器 (Deblocking Filter)</li>
+<li>采样自适应偏移 (SAO)</li>
+<li>高级话题：自适应环路滤波 (ALF)</li>
+<li>AI 算法改进：基于 CNN 的伪影去除 (Artifact Removal)</li>
+<li>历史事件/人物：H.264/AVC 中首次引入环路滤波</li>
+<li>当代事件/人物：VVC 中更强大的环路滤波工具集</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter9.html"><strong>第九章：码率控制 (Rate Control)</strong></a></p>
+<ul>
+<li>为何需要码率控制</li>
+<li>常见模型：CBR, VBR, CRF</li>
+<li>率失真优化 (Rate-Distortion Optimization, RDO) 简介</li>
+<li>高级话题：多遍编码 (Multi-pass Encoding)</li>
+<li>AI 算法改进：基于强化学习的码率控制策略</li>
+<li>历史事件/人物：Gary Sullivan 与率失真优化理论</li>
+<li>当代事件/人物：Netflix 的动态优化器 (Dynamic Optimizer)</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter10.html"><strong>第十章：现代视频编码标准</strong></a></p>
+<ul>
+<li>H.264/AVC 的里程碑</li>
+<li>H.265/HEVC 的演进：编码树单元 (CTU)</li>
+<li>AV1 的开放标准与新技术</li>
+<li>高级话题：专利池 (Patent Pools) 与授权模式</li>
+<li>AI 算法改进：端到端神经视频编码 (End-to-End Neural Video Coding)</li>
+<li>历史事件/人物：Video Coding Experts Group (VCEG) 的成立</li>
+<li>当代事件/人物：AV1 与 HEVC/VVC 的标准之争</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter11.html"><strong>第十一章：多视图与沉浸式视频编码</strong></a></p>
+<ul>
+<li>应用场景：自动驾驶、VR/AR</li>
+<li>多视图视频编码 (MVC)</li>
+<li>360度视频的挑战与投影格式</li>
+<li>高级话题：点云压缩 (Point Cloud Compression)</li>
+<li>AI 算法改进：基于视图合成的预测 (View Synthesis Prediction)</li>
+<li>历史事件/人物：3D 电视的兴衰</li>
+<li>当代事件/人物：Apple Vision Pro 与空间视频 (Spatial Video)</li>
+</ul>
+</li>
+<li>
+<p><a href="./chapter12.html"><strong>第十二章：前沿与未来</strong></a></p>
+<ul>
+<li>AI/机器学习在视频编码中的应用</li>
+<li>通用视频编码 (VVC/H.266)</li>
+<li>面向机器视觉的编码 (VCM)</li>
+<li>高级话题：语义通信 (Semantic Communication)</li>
+<li>AI 算法改进：统一的生成式视频压缩模型</li>
+<li>历史事件/人物：Geoffrey Hinton 等深度学习先驱</li>
+<li>当代事件/人物：NVIDIA Maxine 与 AI 驱动的实时通信</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第一章：数字视频与压缩基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

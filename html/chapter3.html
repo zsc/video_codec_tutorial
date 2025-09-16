@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第三章：帧内预测 (Intra-frame Prediction)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">视频编解码算法教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章：数字视频与压缩基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二章：视频信号的表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第三章：帧内预测 (Intra-frame Prediction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章：帧间预测 (Inter-frame Prediction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章：变换编码 (Transform Coding)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第六章：量化 (Quantization)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第七章：熵编码 (Entropy Coding)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章：环路滤波 (In-loop Filtering)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章：码率控制 (Rate Control)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章：现代视频编码标准</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章：多视图与沉浸式视频编码</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章：前沿与未来</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章：视频编码系统设计与实现</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十四章：质量评估与测试方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十五章：新兴技术与视频编码的未来发展</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="intra-frame-prediction">第三章：帧内预测 (Intra-frame Prediction)</h1>
+<p>帧内预测是现代视频编码中消除空间冗余的核心技术。与帧间预测不同，帧内预测仅利用同一帧内相邻已编码像素的信息来预测当前块，这使得它在场景切换、关键帧以及运动剧烈的区域中发挥着至关重要的作用。本章将深入探讨帧内预测的基本原理，从最简单的DC预测到复杂的方向性预测模式，再到现代编码标准中的高级技术。您将学习到空间冗余的本质及其利用方法、各种预测模式的数学原理和实现细节、预测误差的特性与优化策略，以及现代AI技术如何革新传统的帧内预测方法。通过本章的学习，您将全面掌握帧内预测的工程实践经验和理论基础。</p>
+<h2 id="_1">基本原理：利用空间冗余</h2>
+<h3 id="_2">空间冗余的数学基础</h3>
+<p>自然图像中相邻像素往往具有很强的相关性，这种现象称为<strong>空间冗余</strong>。数学上，我们可以用<strong>自相关函数</strong>来描述这种相关性：</p>
+<p>$$R(\Delta x, \Delta y) = E[(I(x,y) - \mu)(I(x+\Delta x, y+\Delta y) - \mu)]$$
+其中$I(x,y)$是位置$(x,y)$的像素值，$\mu$是图像均值，$(\Delta x, \Delta y)$是空间偏移量。</p>
+<p><strong>归一化自相关系数</strong>定义为：
+$$\rho(\Delta x, \Delta y) = \frac{R(\Delta x, \Delta y)}{\sigma^2}$$
+其中$\sigma^2 = R(0,0)$是像素值的方差。</p>
+<p><strong>经验法则</strong>：对于典型的自然图像，水平和垂直相邻像素的相关系数通常在0.85-0.95之间，斜对角方向相关系数在0.7-0.85之间。这种强相关性为帧内预测提供了理论基础。</p>
+<h3 id="_3">空间冗余的定量分析</h3>
+<p>考虑一个简单的线性预测模型：
+$$\hat{I}(x,y) = \sum_{k=1}^{K} a_k \cdot I(x+\delta x_k, y+\delta y_k)$$
+其中$\{a_k\}$是预测系数，$\{(\delta x_k, \delta y_k)\}$是邻域偏移位置。</p>
+<p><strong>最优预测系数</strong>通过最小化均方误差得到：
+$$\mathbf{a}_{opt} = \mathbf{R}^{-1}\mathbf{r}$$
+其中$\mathbf{R}$是邻域像素的自相关矩阵，$\mathbf{r}$是当前像素与邻域像素的互相关向量。</p>
+<p><strong>信息论视角</strong>：理想预测使得残差熵最小。对于高斯信号，预测增益定义为：
+$$G = 10\log_{10}\frac{\sigma_I^2}{\sigma_R^2}$$
+典型值：无预测时$G=0$dB，DC预测$G=3-6$dB，方向预测$G=6-12$dB。</p>
+<h3 id="_4">图像内容类型与相关性特征</h3>
+<p>不同类型的图像内容表现出不同的空间相关性模式：</p>
+<ol>
+<li>
+<p><strong>平坦区域</strong>（天空、墙面）：
+   - 各方向相关系数$\rho &gt; 0.95$
+   - DC预测最有效，残差接近白噪声</p>
+</li>
+<li>
+<p><strong>纹理区域</strong>（树叶、水面）：
+   - 相关性具有方向性，$\rho$在0.6-0.8之间
+   - 需要多方向预测模式</p>
+</li>
+<li>
+<p><strong>边缘区域</strong>（轮廓、线条）：
+   - 沿边缘方向$\rho &gt; 0.9$，垂直边缘方向$\rho &lt; 0.3$
+   - 方向性预测效果显著</p>
+</li>
+<li>
+<p><strong>角点与细节</strong>：
+   - 各方向相关性均较低，$\rho &lt; 0.5$
+   - 预测困难，通常需要较高码率</p>
+</li>
+</ol>
+<h3 id="_5">预测编码的数学模型</h3>
+<p>帧内预测的基本思想是利用已编码的邻域像素来构造当前块的预测值。设当前块为$B_{current}$，其预测值为$\hat{B}$，则预测残差定义为：
+$$R = B_{current} - \hat{B}$$
+理想的预测方法应该使得残差的方差最小：
+$$\sigma_R^2 = E[|B_{current} - \hat{B}|^2] \rightarrow \min$$
+从信息论角度，良好的预测能将原始像素的8比特/像素熵降低到2-4比特/像素。</p>
+<p><strong>率失真优化框架</strong>：实际编码中需要权衡预测精度与模式开销：
+$$J = D + \lambda R_{mode} + \lambda R_{residual}$$
+其中：</p>
+<ul>
+<li>$D$：重建失真（通常用SSE或PSNR衡量）</li>
+<li>$R_{mode}$：预测模式信令码率</li>
+<li>$R_{residual}$：残差编码码率</li>
+<li>$\lambda$：拉格朗日乘子，与量化参数相关</li>
+</ul>
+<p><strong>预测精度评估指标</strong>：</p>
+<ol>
+<li><strong>预测增益</strong>：$PG = 10\log_{10}\frac{Var(Original)}{Var(Residual)}$</li>
+<li><strong>相关系数</strong>：$\rho = \frac{Cov(Original, Predicted)}{\sqrt{Var(Original)Var(Predicted)}}$</li>
+<li><strong>结构相似性</strong>：$SSIM = \frac{(2\mu_x\mu_y + c_1)(2\sigma_{xy} + c_2)}{(\mu_x^2 + \mu_y^2 + c_1)(\sigma_x^2 + \sigma_y^2 + c_2)}$</li>
+</ol>
+<h3 id="_6">邻域像素的利用模式</h3>
+<p>在帧内预测中，我们通常利用当前块左侧、上方的已重建像素。以4×4块为例：</p>
+<div class="codehilite"><pre><span></span><code>    A B C D E F G H
+I   . . . .
+J   . . . .
+K   . . . .
+L   . . . .
+</code></pre></div>
+
+<p>其中A-H为上方参考像素，I-L为左侧参考像素，"."表示当前块。</p>
+<p><strong>关键约束</strong>：必须使用重建像素作为参考，确保编解码器同步；当参考像素不可用时，采用外推或中值填充。</p>
+<p><strong>扩展参考样本处理</strong>：</p>
+<ol>
+<li><strong>标准参考线</strong>：当前块边界的相邻重建像素</li>
+<li><strong>扩展参考线</strong>：VVC中引入多参考线（MRL），使用距离当前块更远的像素作为参考：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>- - - A B C D E F G H - - -  (参考线-1)
+- - - a b c d e f g h - - -  (参考线0，标准)
+I i   . . . .
+J j   . . . .
+K k   . . . .
+L l   . . . .
+</code></pre></div>
+
+<ol start="3">
+<li><strong>不可用像素处理策略</strong>：
+   - <strong>水平外推</strong>：$P_{unavailable} = P_{last_available}$
+   - <strong>中值填充</strong>：$P_{unavailable} = 2^{BitDepth-1}$
+   - <strong>基于邻域的插值</strong>：使用可用像素的加权平均</li>
+</ol>
+<p><strong>边界滤波与预处理</strong>：</p>
+<p>为减少量化噪声影响，现代标准对参考像素进行滤波：
+$$P_{filtered}(i) = \frac{P(i-1) + 2 \cdot P(i) + P(i+1)}{4}$$
+<strong>滤波决策规则</strong>：</p>
+<ul>
+<li>块大小$\geq 8 \times 8$：应用滤波</li>
+<li>预测模式为DC或平面：跳过滤波</li>
+<li>相邻像素变化剧烈（梯度$&gt;$阈值）：应用强滤波</li>
+</ul>
+<p><strong>经验法则</strong>：参考像素质量直接影响预测效果，通常账户10-20%的预测增益差异。在低码率编码中，量化噪声会显著降低参考像素质量，需要特别考虑滤波策略。</p>
+<h2 id="_7">方向性预测模式</h2>
+<h3 id="_8">基本方向性预测原理</h3>
+<p>方向性预测基于图像纹理和边缘的方向性特征。通过沿特定方向进行像素外推，可以更好地保持图像结构。</p>
+<p>对于角度$\theta$的方向模式，当前块内位置$(i,j)$的预测值表示为：
+$$\hat{I}(i,j) = R(\alpha \cdot i + \beta \cdot j)$$
+其中$(\alpha, \beta) = (\tan\theta, -1)$是方向向量，$R(\cdot)$是参考像素的插值函数。</p>
+<p><strong>角度参数化与映射</strong>：</p>
+<p>现代标准使用<strong>内角（intrinsic angle）</strong>表示预测方向：
+$$\text{内角} = \arctan\left(\frac{\Delta y}{\Delta x}\right)$$
+VVC中的角度索引到实际角度的映射：
+$$\theta_{actual} = \theta_{base} + (mode_{index} - mode_{baseline}) \times \theta_{step}$$
+其中：</p>
+<ul>
+<li>$\theta_{base} = 45°$（基准对角线）</li>
+<li>$mode_{baseline} = 18$（VVC中的对角线模式索引）</li>
+<li>$\theta_{step} = \frac{180°}{32} = 5.625°$</li>
+</ul>
+<p><strong>亚像素插值技术</strong>：</p>
+<p>由于方向投影通常不落在整数位置，需要插值计算：</p>
+<ol>
+<li>
+<p><strong>双线性插值</strong>：
+$$R(x) = (1-f) \cdot P_{\lfloor x \rfloor} + f \cdot P_{\lceil x \rceil}$$
+其中$f = x - \lfloor x \rfloor$是小数部分</p>
+</li>
+<li>
+<p><strong>三次插值</strong>：
+$$R(x) = \sum_{k=0}^{3} c_k \cdot P_{i-1+k}$$
+使用三次滤波系数$c_k$，提供更平滑的预测结果</p>
+</li>
+<li>
+<p><strong>Lanczos插值</strong>（高质量场景）：
+$$R(x) = \sum_{k=-a+1}^{a} P_k \cdot L(x-k)$$
+其中$L(t) = \frac{\sin(\pi t)\sin(\pi t/a)}{\pi^2 t^2/a}$是Lanczos核</p>
+</li>
+</ol>
+<h3 id="_9">标准演进与模式扩展</h3>
+<p><strong>H.264/AVC（2003）</strong>：9种预测模式（4×4块）</p>
+<ul>
+<li>8个方向模式 + 1个DC模式</li>
+<li>角度量化：45°间隔</li>
+<li>支持块大小：4×4, 16×16</li>
+<li>编码开销：~3比特/模式</li>
+</ul>
+<p><strong>H.265/HEVC（2013）</strong>：35种预测模式</p>
+<ul>
+<li>33个角度方向 + DC + 平面预测</li>
+<li>角度范围：-135°到+135°，约11.25°间隔</li>
+<li>支持块大小：4×4到32×32</li>
+<li>编码开销：~6比特/模式</li>
+<li>新增特性：参考像素滤波、角度预测优化</li>
+</ul>
+<p><strong>VVC/H.266（2020）</strong>：67种预测模式</p>
+<ul>
+<li>65个角度方向 + DC + 平面预测</li>
+<li>引入宽角度预测(WAIP)，约5.625°间隔</li>
+<li>支持块大小：4×4到64×64</li>
+<li>编码开销：~7比特/模式</li>
+<li>新增特性：多参考线(MRL)、矩阵内预测(MIP)、交叉分量线性模型(CCLM)</li>
+</ul>
+<p><strong>性能对比</strong>：</p>
+<ul>
+<li>HEVC相比H.264：帧内预测增益提升约12%</li>
+<li>VVC相比HEVC：帧内预测增益提升约8%</li>
+<li>复杂度权衡：VVC解码复杂度约为HEVC的1.3倍</li>
+</ul>
+<p><strong>模式增加的边际效益递减规律</strong>：</p>
+<ul>
+<li>前8个主要方向模式贡献约80%的预测增益</li>
+<li>16-32个模式贡献约15%的增益</li>
+<li>超过32个模式的增益递减显著</li>
+</ul>
+<h3 id="_10">典型预测模式</h3>
+<p><strong>垂直预测（模式26，HEVC索引）</strong>：
+$$\hat{I}(i,j) = P_{top}(j), \quad \forall i$$
+适用于水平边缘、地平线等结构。</p>
+<ul>
+<li><strong>物理含义</strong>：沿垂直方向复制上方参考像素</li>
+<li><strong>最优场景</strong>：水平纹理（木地板、百叶窗）</li>
+<li><strong>预测增益</strong>：在理想情况下可达12-15dB</li>
+</ul>
+<p><strong>水平预测（模式10，HEVC索引）</strong>：
+$$\hat{I}(i,j) = P_{left}(i), \quad \forall j$$
+适用于垂直边缘、栅栏等结构。</p>
+<ul>
+<li><strong>物理含义</strong>：沿水平方向复制左侧参考像素</li>
+<li><strong>最优场景</strong>：垂直纹理（竖条纹、立柱）</li>
+<li><strong>预测增益</strong>：在理想情况下可达12-15dB</li>
+</ul>
+<p><strong>45°对角预测（模式18，HEVC索引）</strong>：
+$$\hat{I}(i,j) = \begin{cases}
+P_{top}(j+i) &amp; \text{if } j+i \leq N-1 \\
+P_{left}(i+j-N+1) &amp; \text{if } i+j &gt; N-1
+\end{cases}$$</p>
+<ul>
+<li><strong>物理含义</strong>：沿45°对角线方向外推</li>
+<li><strong>边界处理</strong>：平滑过渡到另一参考线</li>
+<li><strong>最优场景</strong>：对角线纹理、楼梯边缘</li>
+</ul>
+<p><strong>135°对角预测（模式6，HEVC索引）</strong>：
+$$\hat{I}(i,j) = \begin{cases}
+P_{top}(j-i) &amp; \text{if } j-i \geq 0 \\
+P_{left}(-j+i) &amp; \text{if } j-i &lt; 0
+\end{cases}$$
+<strong>任意角度预测（通用公式）</strong>：</p>
+<p>对于角度$\alpha$（以垂直方向为0°），预测公式为：
+$$\hat{I}(i,j) = R\left(ref_idx + \frac{(i+1) \times \tan(\alpha)}{1}\right)$$
+其中：</p>
+<ul>
+<li>$ref_idx$：参考索引起始位置</li>
+<li>$R(\cdot)$：参考像素数组的插值函数</li>
+<li>当$|\tan(\alpha)| &gt; 1$时，需要切换参考线（从上方到左侧或反之）</li>
+</ul>
+<p><strong>模式选择启发式规则</strong>：</p>
+<ol>
+<li><strong>梯度分析</strong>：计算块内梯度主方向选择候选模式</li>
+<li><strong>邻域一致性</strong>：参考相邻块的模式倾向</li>
+<li><strong>纹理分析</strong>：基于局部频域特征排除不适合模式</li>
+<li><strong>快速筛选</strong>：使用SATD（Hadamard变换后绝对差值和）快速评估前几个候选</li>
+</ol>
+<h2 id="dc">DC预测与平面预测</h2>
+<h3 id="dc_1">DC预测</h3>
+<p>DC预测假设当前块为平坦区域，所有像素值等于邻域像素的平均值：
+$$\hat{I}_{DC} = \frac{1}{N+M}\left(\sum_{i=0}^{N-1}P_{top}(i) + \sum_{j=0}^{M-1}P_{left}(j)\right)$$
+<strong>边界条件处理</strong>：</p>
+<ul>
+<li>仅上方可用：$\hat{I}_{DC} = \frac{1}{N}\sum_{i=0}^{N-1}P_{top}(i)$</li>
+<li>仅左侧可用：$\hat{I}_{DC} = \frac{1}{M}\sum_{j=0}^{M-1}P_{left}(j)$</li>
+<li>都不可用：$\hat{I}_{DC} = 2^{BitDepth-1}$（中值灰度）</li>
+</ul>
+<p><strong>优化技术与实现细节</strong>：</p>
+<ol>
+<li><strong>快速平均计算</strong>：
+   利用位运算避免除法：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>当N+M为2的幂次时：dc_val = (sum + (N+M)/2) &gt;&gt; log2(N+M)
+其他情况：查找预计算的除法表
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>边界像素加权</strong>：
+   在H.264/AVC中，对于16×16块的DC预测，采用加权平均：
+$$\hat{I}_{DC}(0,0) = \frac{P_{top}(0) + P_{left}(0) + 2 \cdot DC_{avg}}{4}$$
+逐渐过渡到纯DC值，减少边界不连续。</p>
+</li>
+<li>
+<p><strong>分层DC预测</strong>：
+   对于大块（32×32或更大），可采用分级DC预测：</p>
+</li>
+</ol>
+<ul>
+<li>第一级：计算全局DC值</li>
+<li>第二级：基于子区域特性调整DC值</li>
+<li>使用二次项修正：$DC_{local} = DC_{global} + \alpha \cdot f(x,y)$</li>
+</ul>
+<p><strong>误差分析与统计特性</strong>：</p>
+<p>DC预测的残差具有以下统计特性：</p>
+<ul>
+<li><strong>均值</strong>：理论上为零（无偏估计）</li>
+<li><strong>方差</strong>：$\sigma_R^2 = \sigma_I^2(1 - \rho^2)$，其中$\rho$是空间相关系数</li>
+<li><strong>分布</strong>：在平坦区域接近高斯分布，在纹理区域表现为拉普拉斯分布</li>
+</ul>
+<p><strong>自适应DC预测</strong>：</p>
+<p>现代实现中的改进策略：</p>
+<ol>
+<li>
+<p><strong>基于梯度的DC修正</strong>：
+$$DC_{adaptive} = DC_{basic} + \beta \cdot \nabla I_{boundary}$$
+其中$\nabla I_{boundary}$是边界梯度</p>
+</li>
+<li>
+<p><strong>多级DC预测</strong>：
+   - Level 0：标准DC（平坦区域）
+   - Level 1：加权DC（轻微纹理）
+   - Level 2：分段DC（复杂纹理）</p>
+</li>
+</ol>
+<h3 id="_11">平面预测</h3>
+<p>平面预测采用双线性插值模型，适用于具有平滑渐变的区域：
+$$\hat{I}(x,y) = \frac{(N-1-x) \cdot P_{left}(y) + (x+1) \cdot P_{TR} + (M-1-y) \cdot P_{top}(x) + (y+1) \cdot P_{BL}}{2(N+M)}$$
+其中$P_{TR}$和$P_{BL}$分别为右上角和左下角参考像素。</p>
+<p><strong>数学推导与几何意义</strong>：</p>
+<p>平面预测本质上是双线性曲面的拟合。设平面方程为：
+$$f(x,y) = ax + by + cxy + d$$
+通过四个角点的约束条件求解参数：</p>
+<ul>
+<li>$f(0,0) = d$（左上角，需插值得到）</li>
+<li>$f(N-1,0) = a(N-1) + d$（右上角已知）</li>
+<li>$f(0,M-1) = b(M-1) + d$（左下角已知）</li>
+<li>$f(N-1,M-1) = a(N-1) + b(M-1) + c(N-1)(M-1) + d$（右下角需插值）</li>
+</ul>
+<p><strong>实际实现的简化算法</strong>：</p>
+<p>HEVC标准中的平面预测实现：
+$$\hat{I}(x,y) = \frac{H \cdot (M-1-y) + V \cdot (N-1-x) + (N+M)}{2(N+M)}$$
+其中：</p>
+<ul>
+<li>$H = \sum_{i=0}^{N-1} (i+1) \cdot (P_{top}(i) - P_{left}(-1))$（水平梯度）</li>
+<li>$V = \sum_{j=0}^{M-1} (j+1) \cdot (P_{left}(j) - P_{top}(-1))$（垂直梯度）</li>
+</ul>
+<p><strong>优化实现技巧</strong>：</p>
+<ol>
+<li><strong>增量计算</strong>：
+   利用相邻像素预测值的递推关系：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">pred</span><span class="o">[</span><span class="n">x</span><span class="o">][</span><span class="n">y+1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pred</span><span class="o">[</span><span class="n">x</span><span class="o">][</span><span class="n">y</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">H</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">V</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+<span class="n">pred</span><span class="o">[</span><span class="n">x+1</span><span class="o">][</span><span class="n">y</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pred</span><span class="o">[</span><span class="n">x</span><span class="o">][</span><span class="n">y</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">V</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">H</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>定点运算</strong>：
+   避免浮点除法，使用定点数表示：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>scale = log2(2*(N+M))
+pred_val = (H*(M-1-y) + V*(N-1-x) + offset) &gt;&gt; scale
+</code></pre></div>
+
+<ol start="3">
+<li><strong>边界像素处理</strong>：
+   当$P_{TR}$或$P_{BL}$不可用时：</li>
+</ol>
+<ul>
+<li>$P_{TR} = P_{top}(N-1)$（使用最后一个上方像素）</li>
+<li>$P_{BL} = P_{left}(M-1)$（使用最后一个左侧像素）</li>
+</ul>
+<p><strong>性能特性分析</strong>：</p>
+<ul>
+<li><strong>计算复杂度</strong>：$O(NM)$加法和移位运算，无乘法</li>
+<li><strong>预测精度</strong>：线性渐变区域中比DC预测高20-30%</li>
+<li><strong>适用场景</strong>：光照变化、阴影边缘、渐变背景</li>
+<li><strong>失效场景</strong>：复杂纹理、高频细节区域</li>
+</ul>
+<p><strong>与DC预测的比较</strong>：</p>
+<ul>
+<li><strong>编码开销</strong>：平面预测比DC预测多约1比特信令开销</li>
+<li><strong>计算复杂度</strong>：平面预测约为DC预测的3-5倍</li>
+<li><strong>预测增益</strong>：在渐变区域增益显著，平坦区域基本相当</li>
+</ul>
+<p><strong>经验法则</strong>：DC预测适用于大片平坦区域（天空、墙面），平面预测适用于渐变区域（光照变化），相比DC预测在渐变区域平均可减少15-25%的残差能量。</p>
+<h2 id="_12">高级话题：基于神经网络的帧内预测</h2>
+<h3 id="_13">神经网络预测框架</h3>
+<p>传统预测模式基于参数化线性模型，在处理复杂纹理时能力有限。神经网络预测采用"数据驱动"方法：</p>
+<ol>
+<li><strong>输入特征提取</strong>：将参考像素序列转换为网络输入特征</li>
+<li><strong>非线性映射</strong>：使用预训练网络建立复杂映射关系</li>
+<li><strong>预测输出</strong>：直接输出预测块</li>
+</ol>
+<p>典型CNN架构：</p>
+<div class="codehilite"><pre><span></span><code>输入[2N+2M-1] → 卷积[32×3×3] → ReLU → 卷积[64×3×3] → ReLU → 全连接[256] → 输出[N×M]
+</code></pre></div>
+
+<h3 id="_14">训练策略</h3>
+<p><strong>损失函数</strong>：
+$$L_{total} = \alpha L_{MSE} + \beta L_{perceptual} + \gamma L_{adversarial}$$</p>
+<p>其中$L_{MSE} = \frac{1}{NM}\sum_{i,j}(\hat{I}(i,j) - I(i,j))^2$</p>
+<p><strong>优势</strong>：非线性建模能力强，自适应学习隐含模式，可与后续变换联合优化。</p>
+<p><strong>挑战</strong>：计算复杂度高（~10K FLOPs，是传统方法的100-1000倍），标准化困难，实时性要求严苛。</p>
+<h2 id="ai">AI算法改进：生成式对抗网络用于纹理生成</h2>
+<p>对于高度随机的纹理区域（草地、水面、布料），传统预测会产生大量高频残差。GAN技术采用"放弃预测，直接生成"的策略：</p>
+<ol>
+<li><strong>编码器</strong>：识别纹理区域，传输紧凑的控制信息（随机种子或描述参数）</li>
+<li><strong>解码器</strong>：利用预训练GAN根据控制信息本地生成逼真纹理</li>
+</ol>
+<p><strong>核心理念</strong>：追求视觉质量而非像素级保真度，实现极高压缩率（几字节控制信息替代千字节残差数据）。</p>
+<p><strong>经验法则</strong>：GAN纹理生成在自然风光、游戏直播等内容上效果显著，但不适用于需要像素级精确度的场景（屏幕内容、医学影像）。</p>
+<h2 id="h264avc">历史事件/人物：H.264/AVC中复杂的帧内预测模式</h2>
+<p>H.264/AVC（2003年发布）在帧内预测方面实现了重要突破。在此之前，旧标准（如MPEG-2）只有简单的DC预测。H.264/AVC引入了多层次预测模式：</p>
+<ul>
+<li><strong>4×4亮度块</strong>：9种模式（8个方向 + DC）</li>
+<li><strong>16×16亮度块</strong>：4种模式（垂直、水平、DC、平面）</li>
+<li><strong>8×8色度块</strong>：4种模式</li>
+</ul>
+<p>这种分层设计允许编码器根据内容特性自适应选择：细节区域使用4×4小块和方向模式，平坦区域使用16×16大块和DC/平面模式。</p>
+<p>关键贡献者Gary Sullivan、Thomas Wiegand等通过引入率失真优化（RDO），系统性解决了码率-失真权衡问题，为后续标准奠定理论基础。</p>
+<h2 id="vvc">当代事件/人物：VVC中新增的矩阵内预测</h2>
+<p>VVC/H.266引入的矩阵内预测（MIP）代表了最新技术发展。面对4K/8K和屏幕内容的挑战，传统预测模式遇到瓶颈。</p>
+<p><strong>MIP工作原理</strong>：</p>
+<ol>
+<li><strong>离线训练</strong>：通过海量数据训练出多组优化的线性预测模型（矩阵形式）</li>
+<li><strong>编码</strong>：选择最优预训练矩阵，传输矩阵索引</li>
+<li><strong>解码</strong>：使用对应矩阵与参考像素进行矩阵乘法生成预测</li>
+</ol>
+<p><strong>优势</strong>：以较低复杂度实现非线性预测效果，特别适合屏幕内容中的精细图形和文字边缘，计算效率高于实时神经网络。</p>
+<p>MIP是VVC相对HEVC的重要创新，体现了现代标准设计趋势：在保持解码复杂度可控前提下，通过更智能的预计算模型提升编码效率。</p>
+<h2 id="_15">本章小结</h2>
+<p>帧内预测通过消除空间冗余为视频编码奠定基础。关键概念包括：</p>
+<ul>
+<li><strong>核心原理</strong>：利用相邻像素相关性，编码残差而非原始值</li>
+<li><strong>主要技术</strong>：方向性预测（边缘结构）、DC预测（平坦区域）、平面预测（渐变区域）</li>
+<li><strong>技术演进</strong>：从H.264的多模式系统，到HEVC的精细角度划分，再到VVC的矩阵内预测</li>
+<li><strong>AI影响</strong>：神经网络预测提供强大非线性建模能力；GAN实现从"信号重建"到"内容生成"的范式转变</li>
+</ul>
+<p><strong>重要公式</strong>：</p>
+<ul>
+<li>残差：$R = B_{current} - \hat{B}$</li>
+<li>DC预测：$\hat{I}_{DC} = \frac{1}{N+M}(\sum P_{top} + \sum P_{left})$</li>
+<li>平面预测：双线性插值模型</li>
+<li>率失真优化：$J = D + \lambda R$</li>
+</ul>
+<h2 id="_16">常见陷阱与错误</h2>
+<ol>
+<li>
+<p><strong>误解残差含义</strong>
+   - <strong>错误</strong>：认为残差图像应该有意义
+   - <strong>正确</strong>：高效预测的残差应接近随机噪声，大部分值为零</p>
+</li>
+<li>
+<p><strong>忽略参考像素特性</strong>
+   - <strong>错误</strong>：认为预测基于原始无损像素
+   - <strong>正确</strong>：必须使用重建像素确保编解码器同步，这是闭环编码的核心</p>
+</li>
+<li>
+<p><strong>混淆预测与去噪</strong>
+   - <strong>错误</strong>：认为帧内预测能去除噪声
+   - <strong>正确</strong>：预测目标是精确匹配原始信号（包括噪声），去噪是独立的预处理步骤</p>
+</li>
+<li>
+<p><strong>盲目崇拜模式数量</strong>
+   - <strong>错误</strong>：认为模式越多效率越高
+   - <strong>正确</strong>：效果高度依赖编码器的模式决策算法，工具和如何使用工具同样重要</p>
+</li>
+</ol>
+<p><strong>调试技巧</strong>：如果某区域码率异常高，检查预测模式选择：可能是纹理方向复杂、块边界不连续，或量化噪声影响参考像素准确性。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter2.html" class="nav-link prev">← 第二章：视频信号的表示</a><a href="chapter4.html" class="nav-link next">第四章：帧间预测 (Inter-frame Prediction) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
